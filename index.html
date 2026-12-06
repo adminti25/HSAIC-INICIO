@@ -569,7 +569,7 @@ img { max-width:100%; }
   50%     { opacity:1; transform:scale(1.12) rotate(45deg); }
 }
 
-.c-gol,.c-ben,.c-efem {
+.c-gol,.c-ben,.c-efem,.c-noti {
   border-top:4px solid var(--azul);
 }
 
@@ -2818,7 +2818,8 @@ img { max-width:100%; }
     animation:papel-in 1s var(--ease-out) calc(var(--delay,0s) + .45s) backwards;
   }
 
-  html.entrada-fx .news-winner__img {
+  html.entrada-fx .news-winner__img,
+  html.entrada-fx .noticia__img {
     animation:revelado 1.7s var(--ease-out) calc(var(--delay,0s) + .65s) backwards;
   }
   html.entrada-fx .news-place {
@@ -3668,7 +3669,7 @@ html.mdl-abierto { overflow:hidden; }
 
 @media (min-width:700px) and (max-width:1239px) {
   .c-imp { grid-column:1 / -1; order:3; }
-  .c-links,.c-ti,.c-efem,.c-mant,.c-gol { order:4; }
+  .c-links,.c-noti,.c-ti,.c-efem,.c-mant,.c-gol { order:4; }
   .c-eng { order:5; }
   .c-notes { order:6; }
   .imp-lista {
@@ -3676,140 +3677,32 @@ html.mdl-abierto { overflow:hidden; }
     gap:.4rem 1.5rem;
   }
 }
+.c-noti { --i:2; }
+.noticia { margin:.2rem 0 0; }
+.noticia a {
+  display:block;
+  border-radius:var(--r-m);
+}
+.noticia__img {
+  display:block;
+  width:100%;
+  height:auto;
+  background:var(--card2);
+  border:1px solid var(--oro);
+  border-radius:var(--r-m);
+  box-shadow:0 0 0 4px var(--card2),0 0 0 5px rgba(201,162,74,.6),var(--sh-s);
+  transition:transform var(--med) var(--ease-out),box-shadow var(--med) var(--ease-out);
+}
+[data-theme=dark] .noticia__img { filter:brightness(.94); }
+@media (hover:hover) and (pointer:fine) {
+  .noticia a:hover .noticia__img {
+    transform:translateY(-3px);
+    box-shadow:0 0 0 4px var(--card2),0 0 0 5px var(--oro),0 14px 24px -10px rgba(14,59,44,.55);
+  }
+}
+.noticia a:focus-visible { outline:3px solid var(--foco); outline-offset:6px; }
 </style>
 <link rel="stylesheet" href="./mejoras.css">
-<style id="hackerCiber">
-.card > .hk-capa,
-.mdl__caja > .hk-capa {
-  position:absolute;
-  inset:0;
-  z-index:8;
-  overflow:hidden;
-  pointer-events:none;
-  border-radius:inherit;
-  background:radial-gradient(120% 90% at 50% 50%,rgba(0,26,13,.68),rgba(0,8,4,.88));
-  box-shadow:0 0 0 1px rgba(40,255,150,.95),0 0 26px 3px rgba(40,255,150,.5),inset 0 0 40px rgba(40,255,150,.3);
-  animation:hk-capa 1.7s linear both;
-}
-.hk-capa canvas {
-  display:block;
-  width:100%;
-  height:100%;
-}
-.hk-capa::after {
-  content:"";
-  position:absolute;
-  inset:0;
-  pointer-events:none;
-  background:repeating-linear-gradient(0deg,rgba(0,0,0,.2) 0 1px,transparent 1px 3px);
-}
-.hk-barrido {
-  position:absolute;
-  left:0;
-  right:0;
-  top:0;
-  height:54px;
-  z-index:1;
-  background:linear-gradient(180deg,rgba(40,255,150,0),rgba(40,255,150,.28) 78%,rgba(200,255,225,.95) 100%);
-  transform:translateY(-54px);
-  animation:hk-barrido 1.05s cubic-bezier(.4,0,.6,1) .12s both;
-}
-@keyframes hk-capa {
-  0% { opacity:0; }
-  8% { opacity:1; }
-  14% { opacity:.82; }
-  18% { opacity:1; }
-  68% { opacity:1; }
-  100% { opacity:0; }
-}
-@keyframes hk-barrido {
-  to { transform:translateY(var(--hk-h,400px)); }
-}
-.mdl-ef > .hk-term {
-  position:relative;
-  order:1;
-  display:flex;
-  flex-direction:column;
-  align-self:start;
-  width:100%;
-  height:230px;
-  overflow:hidden;
-  background:#04110b;
-  border:1px solid rgba(40,255,150,.6);
-  border-radius:var(--r-m,12px);
-  box-shadow:0 0 0 3px var(--card2,#fff),0 0 0 4px rgba(40,255,150,.35),0 14px 28px -14px rgba(0,255,150,.55),inset 0 0 30px rgba(40,255,150,.09);
-  font-family:"Courier New",ui-monospace,Consolas,monospace;
-}
-.mdl-ef:has(> .hk-term) > .mdl-ef__txt { order:2; }
-.hk-term::after {
-  content:"";
-  position:absolute;
-  inset:0;
-  pointer-events:none;
-  background:repeating-linear-gradient(0deg,rgba(0,0,0,.18) 0 1px,transparent 1px 3px);
-}
-.hk-term__barra {
-  display:flex;
-  align-items:center;
-  gap:6px;
-  flex:0 0 auto;
-  padding:.45rem .7rem;
-  background:linear-gradient(180deg,#0e2a1d,#071a11);
-  border-bottom:1px solid rgba(40,255,150,.32);
-  color:#7dffc0;
-  font-size:.72rem;
-  letter-spacing:.03em;
-}
-.hk-term__barra i {
-  display:block;
-  width:9px;
-  height:9px;
-  border-radius:50%;
-}
-.hk-term__barra i:nth-child(1) { background:#ff5f56; }
-.hk-term__barra i:nth-child(2) { background:#ffbd2e; }
-.hk-term__barra i:nth-child(3) { background:#27c93f; margin-right:.35rem; }
-.hk-term__cuerpo {
-  flex:1 1 auto;
-  min-height:0;
-  padding:.6rem .8rem;
-  overflow:hidden;
-  color:#b9ffd9;
-  font-size:.78rem;
-  line-height:1.5;
-  white-space:pre-wrap;
-  text-shadow:0 0 6px rgba(40,255,150,.35);
-}
-.hk-term__cuerpo .t-p,
-.hk-term__cuerpo .t-ok { color:#35ff9a; font-weight:700; }
-.hk-term__cuerpo .t-k { color:#d2a8ff; }
-.hk-term__cuerpo .t-f { color:#6ad1ff; }
-.hk-term__cuerpo .t-s { color:#ffd479; }
-.hk-term__cuerpo .t-o { color:#8fe9b8; }
-.hk-term__cuerpo .t-c { color:#5f9a7c; }
-.hk-term__cur {
-  display:inline-block;
-  width:.55em;
-  height:1.05em;
-  margin-left:1px;
-  vertical-align:text-bottom;
-  background:#35ff9a;
-  box-shadow:0 0 8px rgba(53,255,154,.9);
-  animation:hk-cursor 1s steps(1,end) infinite;
-}
-@keyframes hk-cursor {
-  50% { opacity:0; }
-}
-@media (min-width:760px) {
-  .mdl-ef:has(> .hk-term) { grid-template-rows:auto 1fr; }
-  .mdl-ef:has(> .hk-term) > .mdl-ef__marco { grid-column:1; grid-row:1; }
-  .mdl-ef:has(> .hk-term) > .mdl-ef__txt { grid-column:2; grid-row:1 / span 2; }
-  .mdl-ef > .hk-term { grid-column:1; grid-row:2; }
-}
-@media (prefers-reduced-motion:reduce) {
-  .hk-term__cur { animation:none; }
-}
-</style>
 </head>
 
 <body>
@@ -3938,6 +3831,18 @@ html.mdl-abierto { overflow:hidden; }
         Enlaces Rapidos
       </h2>
       <div id="quickLinksList"></div>
+    </section>
+
+    <section class="card rise c-noti" id="noticias" aria-labelledby="notiTitulo">
+      <h2 class="ct" id="notiTitulo">
+        <svg class="ic" aria-hidden="true"><use href="#i-news"/></svg>
+        Noticias de esta Semana
+      </h2>
+      <div class="noticia">
+        <a href="./misa.png" target="_blank" rel="noopener noreferrer" aria-label="Abrir la invitación a la Celebración Eucarística en honor a la Virgen de Guadalupe">
+          <img class="noticia__img" src="./misa.png" width="614" height="850" alt="Invitación del Grupo Hospitalario Dalinde | San Ángel Inn a la Celebración Eucarística en honor a la Virgen de Guadalupe, el 11 de diciembre a las 12:00 horas en los auditorios del Corporativo, con transmisión en vivo a todos los hospitales" decoding="async">
+        </a>
+      </div>
     </section>
 
     <section class="card rise c-imp" aria-labelledby="impTitulo">
@@ -5337,60 +5242,60 @@ document.addEventListener('DOMContentLoaded', () => {
 (function () {
   const dias = [
     {
-      fecha: "Lunes 30 de Noviembre de 2026",
+      fecha: "Lunes 7 de Diciembre de 2026",
       imagen: "./efemerides/img1.png",
-      alt: "Imagen alusiva a la importancia de la ciberseguridad",
-      titulo: "Día Internacional de la Seguridad de la Información",
-      texto: "Cada 30 de noviembre se conmemora el Día Internacional de la Seguridad de la Información, también conocido como Día de la Ciberseguridad. Esta fecha busca crear conciencia sobre la importancia de proteger los sistemas informáticos, las redes, los dispositivos y los datos personales frente a amenazas digitales como virus, fraudes, robo de identidad y ataques cibernéticos.",
-      curioso: "La conmemoración surgió en 1988, después de la aparición del gusano Morris, uno de los primeros programas maliciosos que afectó considerablemente a Internet. Desde entonces, se promueve la educación digital y la adopción de buenas prácticas de seguridad informática."
+      alt: "Imagen alusiva al Día de la Aviación Civil Internacional",
+      titulo: "Día de la Aviación Civil Internacional",
+      texto: "El 7 de diciembre de 1944 se firmó en Chicago el Convenio sobre Aviación Civil Internacional, tras una conferencia a la que asistieron delegaciones de 54 naciones. Este acuerdo sentó las bases del transporte aéreo mundial y dio lugar a la creación de la Organización de Aviación Civil Internacional (OACI). Cada año la fecha recuerda la importancia de una aviación segura, eficiente y al servicio del desarrollo de los países.",
+      curioso: "La OACI instituyó este día en 1994, al cumplirse 50 años de su creación, y en 1996 la Asamblea General de las Naciones Unidas lo reconoció oficialmente."
     },
     {
-      fecha: "Martes 1 de Diciembre de 2026",
+      fecha: "Martes 8 de Diciembre de 2026",
       imagen: "./efemerides/img2.png",
-      alt: "Imagen alusiva al inicio del Congreso Constituyente de 1916",
-      titulo: "Inicia el Congreso Constituyente de 1916",
-      texto: "El 1 de diciembre de 1916, por convocatoria de Venustiano Carranza, comenzaron las sesiones del Congreso Constituyente en la ciudad de Querétaro. Los diputados se reunieron para discutir y redactar una nueva Constitución que incorporara los principios sociales y políticos surgidos de la Revolución Mexicana.",
-      curioso: "Los trabajos de este Congreso dieron origen a la Constitución Política de los Estados Unidos Mexicanos, promulgada el 5 de febrero de 1917."
+      alt: "Imagen alusiva al nacimiento del muralista Diego Rivera",
+      titulo: "Nace Diego Rivera (1886)",
+      texto: "El 8 de diciembre de 1886 nació en la ciudad de Guanajuato Diego Rivera, uno de los grandes exponentes del muralismo mexicano. Sus obras, de carácter histórico y social, pueden verse en edificios como el Palacio Nacional y la Secretaría de Educación Pública, en la Ciudad de México. En 2026 se cumplen 140 años de su nacimiento.",
+      curioso: "Entre sus murales también hay dos pintados en 1944 en el Instituto Nacional de Cardiología, en la Ciudad de México."
     },
     {
-      fecha: "Miércoles 2 de Diciembre de 2026",
+      fecha: "Miércoles 9 de Diciembre de 2026",
       imagen: "./efemerides/img3.png",
-      alt: "Imagen alusiva a la fundación de la Escuela Nacional Preparatoria",
-      titulo: "Se crea la Escuela Nacional Preparatoria (1867)",
-      texto: "El 2 de diciembre de 1867, durante el gobierno de Benito Juárez, se estableció la Escuela Nacional Preparatoria mediante la Ley Orgánica de Instrucción Pública. La institución nació con el propósito de impulsar una educación científica, laica y organizada, contribuyendo a la modernización educativa de México.",
-      curioso: "Su primer director fue Gabino Barreda, quien impulsó el pensamiento positivista y una nueva orientación para la educación mexicana."
+      alt: "Imagen alusiva al Día Internacional contra la Corrupción",
+      titulo: "Día Internacional contra la Corrupción",
+      texto: "Cada 9 de diciembre se conmemora el Día Internacional contra la Corrupción, establecido por la Asamblea General de las Naciones Unidas en 2003. Esta fecha busca crear conciencia sobre los efectos de la corrupción y promover la integridad, la transparencia y la rendición de cuentas en las instituciones y en la sociedad.",
+      curioso: "La Convención de las Naciones Unidas contra la Corrupción se abrió a firma el 9 de diciembre de 2003 en Mérida, México, por lo que también se le conoce como Convención de Mérida. Entró en vigor en diciembre de 2005."
     },
     {
-      fecha: "Jueves 3 de Diciembre de 2026",
+      fecha: "Jueves 10 de Diciembre de 2026",
       imagen: "./efemerides/img4.png",
-      alt: "Imagen alusiva al Día Internacional de las Personas con Discapacidad",
-      titulo: "Día Internacional de las Personas con Discapacidad",
-      texto: "Cada 3 de diciembre se conmemora el Día Internacional de las Personas con Discapacidad, establecido por la Asamblea General de las Naciones Unidas en 1992. Esta fecha busca promover sus derechos, dignidad, bienestar e inclusión, así como generar conciencia sobre la eliminación de barreras físicas, sociales y culturales.",
-      curioso: "La fecha fue proclamada mediante la resolución 47/3 de la Asamblea General de la ONU, aprobada el 14 de octubre de 1992."
+      alt: "Imagen alusiva al Día de los Derechos Humanos",
+      titulo: "Día de los Derechos Humanos",
+      texto: "Cada 10 de diciembre se conmemora el Día de los Derechos Humanos, en recuerdo de la aprobación de la Declaración Universal de los Derechos Humanos por la Asamblea General de las Naciones Unidas, en París, en 1948. Este documento reconoce que todas las personas nacen libres e iguales en dignidad y derechos.",
+      curioso: "Es el documento más traducido del mundo: está disponible en más de 500 idiomas y dialectos."
     },
     {
-      fecha: "Viernes 4 de Diciembre de 2026",
+      fecha: "Viernes 11 de Diciembre de 2026",
       imagen: "./efemerides/img5.png",
-      alt: "Imagen alusiva al decreto de libertad de culto de Benito Juárez",
-      titulo: "Benito Juárez decreta la libertad de culto (1860)",
-      texto: "El 4 de diciembre de 1860, durante el gobierno de Benito Juárez, se promulgó la Ley sobre Libertad de Cultos. Esta disposición reconoció la libertad de las personas para practicar la religión de su elección o no profesar ninguna, fortaleciendo el proceso de separación entre el Estado y las instituciones religiosas.",
-      curioso: "Esta ley formó parte de las Leyes de Reforma, un conjunto de disposiciones que transformaron la organización política, social y religiosa de México."
+      alt: "Imagen alusiva a la creación de UNICEF",
+      titulo: "Se crea UNICEF (1946)",
+      texto: "El 11 de diciembre de 1946, la Asamblea General de las Naciones Unidas creó el Fondo Internacional de Emergencia de las Naciones Unidas para la Infancia (UNICEF), con el propósito de brindar alimento y atención médica a niñas y niños afectados por la Segunda Guerra Mundial.",
+      curioso: "En 1953 se convirtió en un organismo permanente de la ONU y dejó de llevar las palabras internacional y emergencia en su nombre, aunque conservó la sigla UNICEF."
     },
     {
-      fecha: "Sábado 5 de Diciembre de 2026",
+      fecha: "Sábado 12 de Diciembre de 2026",
       imagen: "./efemerides/img6.png",
-      alt: "Imagen alusiva al Día Mundial del Suelo",
-      titulo: "Día Mundial del Suelo",
-      texto: "Cada 5 de diciembre se celebra el Día Mundial del Suelo, una iniciativa que busca crear conciencia sobre la importancia de este recurso natural para la producción de alimentos, la biodiversidad y el equilibrio de los ecosistemas. La conservación de los suelos es fundamental para garantizar la seguridad alimentaria y enfrentar los desafíos ambientales.",
-      curioso: "La Asamblea General de las Naciones Unidas reconoció oficialmente esta fecha en 2013, después de una iniciativa impulsada por la Organización de las Naciones Unidas para la Alimentación y la Agricultura (FAO)."
+      alt: "Imagen alusiva al Día de la Virgen de Guadalupe",
+      titulo: "Día de la Virgen de Guadalupe",
+      texto: "Cada 12 de diciembre se celebra en México el Día de la Virgen de Guadalupe. Según la tradición, entre el 9 y el 12 de diciembre de 1531 la Virgen María se apareció a Juan Diego en el cerro del Tepeyac, a cuyos pies se encuentra hoy la Basílica de Guadalupe, que cada año recibe a miles de peregrinos.",
+      curioso: "En 1910 el papa Pío X la proclamó Patrona de América Latina, y el 31 de julio de 2002 Juan Pablo II canonizó a Juan Diego en la Basílica de Guadalupe."
     },
     {
-      fecha: "Domingo 6 de Diciembre de 2026",
+      fecha: "Domingo 13 de Diciembre de 2026",
       imagen: "./efemerides/img7.png",
-      alt: "Imagen alusiva al decreto de abolición de la esclavitud de Miguel Hidalgo",
-      titulo: "Miguel Hidalgo decreta la abolición de la esclavitud (1810)",
-      texto: "El 6 de diciembre de 1810, en Guadalajara, Miguel Hidalgo y Costilla publicó un bando mediante el cual ordenó la abolición de la esclavitud en los territorios bajo el movimiento insurgente. La disposición también establecía medidas contra quienes mantuvieran personas esclavizadas y representó uno de los planteamientos sociales más importantes de la lucha por la Independencia.",
-      curioso: "El decreto establecía un plazo de diez días para que los propietarios liberaran a las personas esclavizadas, bajo la advertencia de recibir severas sanciones."
+      alt: "Imagen alusiva al Centro Histórico de Morelia, Patrimonio Mundial de la UNESCO",
+      titulo: "Morelia, Patrimonio Mundial de la UNESCO (1991)",
+      texto: "El 13 de diciembre de 1991, la UNESCO inscribió el Centro Histórico de Morelia, Michoacán, en la Lista del Patrimonio Mundial. Sus calles conservan el trazado original de la ciudad y su historia arquitectónica puede leerse en más de doscientos edificios históricos.",
+      curioso: "Morelia fue fundada en 1541 con el nombre de Valladolid y en 1828 adoptó su nombre actual en honor a José María Morelos."
     }
   ];
 
@@ -5550,394 +5455,6 @@ document.addEventListener('DOMContentLoaded', () => {
     document.addEventListener("DOMContentLoaded", iniciar);
   } else {
     iniciar();
-  }
-})();
-</script>
-
-<script id="hackerCiber">
-(() => {
-  const quieto = matchMedia('(prefers-reduced-motion: reduce)');
-
-  const DURACION = 1700;
-  const ESPERA = 2500;
-  const LINEAS = ['> ciberseguridad.exe', '> sistema protegido [OK]'];
-  const CARACTERES = 'ｱｲｳｴｵｶｷｸｹｺｻｼｽｾｿﾀﾁﾂﾃﾄﾅﾆﾇﾈﾉﾊﾋﾌﾍﾎﾏﾐﾑﾒﾓﾔﾕﾖﾗﾘﾙﾚﾛﾜﾝ0123456789ABCDEF<>/{}[]=+*#%&';
-  const GUION = [
-    { tipo: 'cmd', seg: [['t-p', '$ ', true], ['', 'cat > proteger.py']] },
-    { tipo: 'cod', seg: [['t-k', 'def '], ['t-f', 'revisar'], ['', '(correo):']] },
-    { tipo: 'cod', seg: [['', '    ', true], ['t-k', 'if '], ['', 'correo.externo:']] },
-    { tipo: 'cod', seg: [['', '        ', true], ['t-f', 'bloquear'], ['', '(correo)']] },
-    { tipo: 'cod', seg: [['', '    ', true], ['t-k', 'return '], ['t-s', '"no des clic"']] },
-    { tipo: 'cod', seg: [['t-c', '^D']] },
-    { tipo: 'cmd', seg: [['t-p', '$ ', true], ['', 'python3 proteger.py']] },
-    { tipo: 'sal', seg: [['t-ok', '[OK] '], ['t-o', 'correo sospechoso bloqueado']] },
-    { tipo: 'sal', seg: [['t-ok', '[OK] '], ['t-o', 'contraseña protegida']] },
-    { tipo: 'sal', seg: [['t-ok', '[OK] '], ['t-o', 'pantalla bloqueada (Win + L)']] },
-    { tipo: 'cmd', seg: [['t-p', '$ ', true]] }
-  ];
-  const POOL_ANGOSTO = '1|!/:;il';
-  const POOL_NORMAL = '0123456789abcdefxz';
-  const POOL_ANCHO = '#%&@MW$0';
-
-  const rand = s => s[Math.floor(Math.random() * s.length)];
-
-  const clase = c => {
-    if (/[iljtfrI1|!.,;:'()\[\]]/.test(c)) return POOL_ANGOSTO;
-    if (/[A-ZÁÉÍÓÚÑmw@%&]/.test(c)) return POOL_ANCHO;
-    return POOL_NORMAL;
-  };
-
-  const nodosTexto = el => {
-    const lista = [];
-    const w = document.createTreeWalker(el, NodeFilter.SHOW_TEXT);
-    for (let n = w.nextNode(); n; n = w.nextNode()) {
-      if (n.nodeValue.trim()) lista.push({ nodo: n, original: n.nodeValue });
-    }
-    return lista;
-  };
-
-  const mezclar = (original, avance) => {
-    const total = original.replace(/\s/g, '').length;
-    const limite = Math.floor(avance * total);
-    let visto = 0;
-    let salida = '';
-    for (const c of original) {
-      if (/\s/.test(c)) {
-        salida += c;
-        continue;
-      }
-      salida += visto < limite ? c : rand(clase(c));
-      visto++;
-    }
-    return salida;
-  };
-
-  const lluvia = (lienzo, dur) => {
-    const dpr = Math.min(window.devicePixelRatio || 1, 2);
-    const w = lienzo.clientWidth;
-    const h = lienzo.clientHeight;
-    if (!w || !h) return () => {};
-    lienzo.width = Math.round(w * dpr);
-    lienzo.height = Math.round(h * dpr);
-    const g = lienzo.getContext('2d');
-    if (!g) return () => {};
-    g.setTransform(dpr, 0, 0, dpr, 0, 0);
-
-    const paso = 15;
-    const cols = Math.ceil(w / paso);
-    const filas = h / paso;
-    const base = filas / 24;
-    const gotas = Array.from({ length: cols }, () => -Math.random() * filas * 0.45);
-    const vel = Array.from({ length: cols }, () => base * (0.75 + Math.random() * 0.6));
-    const total = LINEAS.reduce((a, l) => a + l.length, 0);
-
-    let id = 0;
-    let ultimo = 0;
-    let inicio = 0;
-    let vivo = true;
-
-    const cuadro = ahora => {
-      if (!vivo) return;
-      if (!inicio) inicio = ahora;
-      const t = ahora - inicio;
-      if (t > dur) return;
-      id = requestAnimationFrame(cuadro);
-      if (ahora - ultimo < 38) return;
-      ultimo = ahora;
-
-      g.globalCompositeOperation = 'destination-out';
-      g.fillStyle = 'rgba(0,0,0,.17)';
-      g.fillRect(0, 0, w, h);
-      g.globalCompositeOperation = 'source-over';
-      g.font = '14px "Courier New", monospace';
-      g.textBaseline = 'top';
-
-      for (let i = 0; i < cols; i++) {
-        const y = gotas[i] * paso;
-        if (y > -paso && y < h) {
-          const n = Math.ceil(vel[i]) + 1;
-          g.fillStyle = '#19ff8a';
-          for (let k = n - 1; k >= 1; k--) g.fillText(rand(CARACTERES), i * paso, y - k * paso);
-          g.fillStyle = '#eafff2';
-          g.fillText(rand(CARACTERES), i * paso, y);
-        }
-        gotas[i] += vel[i];
-        if (gotas[i] * paso > h + 40 && Math.random() > 0.95) gotas[i] = -Math.random() * 6;
-      }
-
-      const prog = Math.min(1, Math.max(0, (t - 380) / 620));
-      if (prog > 0 && w > 220) {
-        g.font = 'bold 15px "Courier New", monospace';
-        const ancho = Math.max(...LINEAS.map(l => g.measureText(l).width)) + 32;
-        const alto = LINEAS.length * 22 + 20;
-        const x = Math.round((w - ancho) / 2);
-        const y = Math.round((h - alto) / 2);
-        g.fillStyle = 'rgba(0,10,5,.94)';
-        g.fillRect(x, y, ancho, alto);
-        g.strokeStyle = 'rgba(40,255,150,.9)';
-        g.lineWidth = 1;
-        g.strokeRect(x + 0.5, y + 0.5, ancho - 1, alto - 1);
-        g.fillStyle = '#35ff9a';
-
-        let resto = Math.floor(prog * total);
-        const visibles = LINEAS.map(l => {
-          const n = Math.min(l.length, resto);
-          resto -= n;
-          return l.slice(0, n);
-        });
-        let activa = visibles.findIndex((v, k) => v.length < LINEAS[k].length);
-        if (activa < 0) activa = LINEAS.length - 1;
-        visibles.forEach((v, k) => {
-          const cursor = k === activa && Math.floor(t / 150) % 2 === 0 ? '_' : '';
-          g.fillText(v + cursor, x + 16, y + 12 + k * 22);
-        });
-      }
-    };
-
-    id = requestAnimationFrame(cuadro);
-    return () => {
-      vivo = false;
-      cancelAnimationFrame(id);
-    };
-  };
-
-  const ejecutar = (host, objetivos, alTerminar) => {
-    const capa = document.createElement('div');
-    capa.className = 'hk-capa';
-    capa.setAttribute('aria-hidden', 'true');
-    const lienzo = document.createElement('canvas');
-    const barrido = document.createElement('div');
-    barrido.className = 'hk-barrido';
-    capa.append(lienzo, barrido);
-    host.appendChild(capa);
-    capa.style.setProperty('--hk-h', host.offsetHeight + 'px');
-
-    const nodos = objetivos.flatMap(nodosTexto);
-    const detenerLluvia = lluvia(lienzo, DURACION - 200);
-    const t0 = performance.now();
-
-    let id = 0;
-    let ultimo = 0;
-    let terminado = false;
-    let textoListo = false;
-    let temporizador = 0;
-
-    const restaurarTexto = () => {
-      nodos.forEach(n => { n.nodo.nodeValue = n.original; });
-      objetivos.forEach(o => { o.style.textShadow = ''; });
-      textoListo = true;
-    };
-
-    const pintar = ahora => {
-      if (terminado) return;
-      id = requestAnimationFrame(pintar);
-      if (textoListo || ahora - ultimo < 48) return;
-      ultimo = ahora;
-      const p = (performance.now() - t0 - 450) / 900;
-      if (p >= 1) {
-        restaurarTexto();
-        return;
-      }
-      const avance = Math.max(0, p);
-      nodos.forEach(n => { n.nodo.nodeValue = mezclar(n.original, avance); });
-      const dx = Math.round((Math.random() * 2 - 1) * 2);
-      objetivos.forEach(o => {
-        o.style.textShadow = dx + 'px 0 rgba(255,40,90,.7),' + (-dx) + 'px 0 rgba(40,220,255,.7),0 0 8px rgba(40,255,150,.9)';
-      });
-    };
-
-    const parar = () => {
-      if (terminado) return;
-      terminado = true;
-      clearTimeout(temporizador);
-      cancelAnimationFrame(id);
-      detenerLluvia();
-      restaurarTexto();
-      capa.remove();
-      alTerminar();
-    };
-
-    temporizador = setTimeout(parar, DURACION + 60);
-    id = requestAnimationFrame(pintar);
-    return { parar };
-  };
-
-  const enganchar = (card, objetivos) => {
-    if (!card) return;
-    let espera = 0;
-    let fin = 0;
-    let corriendo = null;
-
-    const cortar = () => {
-      clearTimeout(espera);
-      if (corriendo) corriendo.parar();
-    };
-
-    card.addEventListener('mouseenter', () => {
-      if (corriendo || quieto.matches) return;
-      if (performance.now() - fin < ESPERA) return;
-      clearTimeout(espera);
-      espera = setTimeout(() => {
-        if (corriendo) return;
-        const objetivo = objetivos();
-        if (!objetivo) return;
-        corriendo = ejecutar(card, objetivo, () => {
-          corriendo = null;
-          fin = performance.now();
-        });
-      }, 110);
-    });
-
-    card.addEventListener('mouseleave', () => clearTimeout(espera));
-    card.addEventListener('pointerdown', cortar, true);
-    card.addEventListener('keydown', cortar, true);
-    document.addEventListener('click', cortar, true);
-  };
-
-  const ti = document.querySelector('.c-ti');
-  enganchar(ti, () => [
-    ti.querySelector('.ti-item .news-title'),
-    ti.querySelector('.ti-panel.is-active .ti-slide.is-active .ti-tit')
-  ].filter(Boolean));
-
-  const esperar = ms => new Promise(r => setTimeout(r, ms));
-
-  const montarTerminal = vista => {
-    if (!vista || vista.querySelector('.hk-term')) return;
-
-    const term = document.createElement('div');
-    term.className = 'hk-term';
-    term.setAttribute('aria-hidden', 'true');
-
-    const barra = document.createElement('div');
-    barra.className = 'hk-term__barra';
-    for (let i = 0; i < 3; i++) barra.appendChild(document.createElement('i'));
-    const titulo = document.createElement('span');
-    titulo.textContent = 'ti@hospital: ~/ciberseguridad';
-    barra.appendChild(titulo);
-
-    const cuerpo = document.createElement('div');
-    cuerpo.className = 'hk-term__cuerpo';
-    term.append(barra, cuerpo);
-    vista.appendChild(term);
-
-    const cursor = document.createElement('span');
-    cursor.className = 'hk-term__cur';
-
-    const bajar = () => {
-      cuerpo.scrollTop = cuerpo.scrollHeight;
-    };
-
-    if (quieto.matches) {
-      GUION.forEach(l => {
-        const div = document.createElement('div');
-        l.seg.forEach(([cls, txt]) => {
-          const s = document.createElement('span');
-          if (cls) s.className = cls;
-          s.textContent = txt;
-          div.appendChild(s);
-        });
-        cuerpo.appendChild(div);
-      });
-      bajar();
-      return;
-    }
-
-    const correr = async () => {
-      await esperar(900);
-      while (term.isConnected) {
-        cuerpo.textContent = '';
-        for (const l of GUION) {
-          if (!term.isConnected) return;
-          const div = document.createElement('div');
-          cuerpo.appendChild(div);
-          for (const [cls, txt, directo] of l.seg) {
-            const s = document.createElement('span');
-            if (cls) s.className = cls;
-            div.appendChild(s);
-            if (directo || l.tipo === 'sal') {
-              s.textContent = txt;
-              div.appendChild(cursor);
-              continue;
-            }
-            for (const ch of txt) {
-              if (!term.isConnected) return;
-              s.textContent += ch;
-              div.appendChild(cursor);
-              bajar();
-              await esperar(28 + Math.random() * 40);
-            }
-          }
-          bajar();
-          await esperar(l.tipo === 'cmd' ? 520 : l.tipo === 'sal' ? 420 : 160);
-        }
-        await esperar(3200);
-      }
-    };
-
-    correr();
-  };
-
-  const vigilarModal = () => {
-    const fondo = document.querySelector('.mdl');
-    const caja = fondo && fondo.querySelector('.mdl__caja');
-    if (!fondo || !caja) return;
-
-    let ultima = null;
-    let espera = 0;
-    let corriendo = null;
-
-    const cortar = () => {
-      clearTimeout(espera);
-      if (corriendo) corriendo.parar();
-    };
-
-    const identificar = () => {
-      const fecha = fondo.querySelector('.mdl-ef__fecha');
-      if (fecha) {
-        if (!/\b30 de noviembre\b/i.test(fecha.textContent)) return { clave: fecha, objetivos: null };
-        return {
-          clave: fecha,
-          objetivos: () => [fecha, fondo.querySelector('.mdl-ef__tit')],
-          extra: () => montarTerminal(fecha.closest('.mdl-ef'))
-        };
-      }
-      const panel = fondo.classList.contains('mdl--ti') ? fondo.querySelector('.mdl-ti') : null;
-      if (panel) {
-        return {
-          clave: panel,
-          objetivos: () => [
-            fondo.querySelector('.mdl__tit'),
-            ...fondo.querySelectorAll('.mdl-ti:not([hidden]) .mdl-ti__it .ti-tit')
-          ]
-        };
-      }
-      return { clave: null, objetivos: null };
-    };
-
-    new MutationObserver(() => {
-      const { clave, objetivos, extra } = identificar();
-      if (clave === ultima) return;
-      ultima = clave;
-      cortar();
-      if (extra) extra();
-      if (!clave || !objetivos || quieto.matches) return;
-      espera = setTimeout(() => {
-        if (!clave.isConnected) return;
-        corriendo = ejecutar(caja, objetivos().filter(Boolean), () => {
-          corriendo = null;
-        });
-      }, 260);
-    }).observe(fondo, { childList: true, subtree: true });
-
-    fondo.addEventListener('click', cortar, true);
-    fondo.addEventListener('keydown', cortar, true);
-  };
-
-  if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', vigilarModal);
-  } else {
-    vigilarModal();
   }
 })();
 </script>
