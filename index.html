@@ -104,9 +104,9 @@
 }
 
 :root {
-  --pino:#0e3b2c;
-  --pino-2:#082a1f;
-  --pino-3:#17644a;
+  --pino:#0e213b;
+  --pino-2:#08172a;
+  --pino-3:#173864;
   --azul:#0855a3;
   --azul-2:#0d3c7b;
   --azul-3:#467bac;
@@ -123,21 +123,21 @@
   --card2:#f8f1df;
   --line:#e6d9b3;
   --line-2:#c9a24a;
-  --text:#1c2a24;
-  --muted:#586a5f;
-  --title:#0e3b2c;
-  --link:#0e5a40;
+  --text:#1c222a;
+  --muted:#58606a;
+  --title:#0e213b;
+  --link:#0e2f5a;
   --link-h:#0855a3;
   --acc:#0855a3;
   --foco:#8c6d22;
   --campo:rgba(255,255,255,.9);
   --tint:rgba(201,162,74,.14);
-  --tint-2:rgba(14,59,44,.06);
+  --tint-2:rgba(14,33,59,.06);
   --nieve-sombra:0 0 3px 1px rgba(255,255,255,.95),0 0 6px 2px rgba(70,110,130,.28);
 
-  --sh:0 1px 0 rgba(255,255,255,.9) inset,0 14px 30px -16px rgba(14,59,44,.38),0 3px 8px -3px rgba(14,59,44,.14);
-  --sh-h:0 1px 0 rgba(255,255,255,.9) inset,0 28px 48px -18px rgba(14,59,44,.46),0 8px 18px -6px rgba(14,59,44,.2);
-  --sh-s:0 8px 16px -8px rgba(14,59,44,.5);
+  --sh:0 1px 0 rgba(255,255,255,.9) inset,0 14px 30px -16px rgba(14,33,59,.38),0 3px 8px -3px rgba(14,33,59,.14);
+  --sh-h:0 1px 0 rgba(255,255,255,.9) inset,0 28px 48px -18px rgba(14,33,59,.46),0 8px 18px -6px rgba(14,33,59,.2);
+  --sh-s:0 8px 16px -8px rgba(14,33,59,.5);
   --r:18px;
   --r-m:12px;
   --r-s:8px;
@@ -166,13 +166,13 @@
 }
 
 :root[data-theme=dark] {
-  --bg:#06130e;
-  --card:#0e2118;
-  --card2:#13291e;
-  --line:#254232;
+  --bg:#060c13;
+  --card:#0e1621;
+  --card2:#131d29;
+  --line:#253242;
   --line-2:#b8913c;
   --text:#ece5d2;
-  --muted:#a9b9ad;
+  --muted:#a9b0b9;
   --title:#f0d98f;
   --link:#ecd48a;
   --link-h:#fff0bd;
@@ -181,7 +181,7 @@
   --campo:rgba(0,0,0,.34);
   --tint:rgba(236,212,138,.10);
   --tint-2:rgba(255,255,255,.04);
-  --pino-3:#1a6a4f;
+  --pino-3:#1a3d6a;
   --azul:#1b6bbf;
   --nieve-sombra:0 0 4px 1px rgba(255,255,255,.7),0 0 10px 3px rgba(255,255,255,.14);
   --sh:0 1px 0 rgba(236,212,138,.12) inset,0 18px 36px -16px rgba(0,0,0,.85),0 4px 12px -4px rgba(0,0,0,.55);
@@ -204,7 +204,7 @@ body {
   flex-direction:column;
   background:
     radial-gradient(1100px 520px at 50% -8%,rgba(236,212,138,.42),transparent 62%),
-    radial-gradient(760px 520px at 100% 100%,rgba(23,100,74,.16),transparent 62%),
+    radial-gradient(760px 520px at 100% 100%,rgba(23,56,100,.16),transparent 62%),
     radial-gradient(680px 460px at 0% 70%,rgba(8,85,163,.07),transparent 62%),
     var(--bg);
   color:var(--text);
@@ -214,7 +214,7 @@ body {
 :root[data-theme=dark] body {
   background:
     radial-gradient(1100px 560px at 50% -10%,rgba(236,212,138,.16),transparent 62%),
-    radial-gradient(760px 520px at 100% 100%,rgba(26,106,79,.28),transparent 62%),
+    radial-gradient(760px 520px at 100% 100%,rgba(26,61,106,.28),transparent 62%),
     radial-gradient(680px 460px at 0% 70%,rgba(27,107,191,.13),transparent 62%),
     var(--bg);
 }
@@ -246,7 +246,7 @@ body::after {
     radial-gradient(14% 12% at 18% 26%,rgba(236,212,138,.30),transparent 70%),
     radial-gradient(12% 10% at 82% 18%,rgba(70,123,172,.20),transparent 70%),
     radial-gradient(16% 13% at 72% 72%,rgba(236,212,138,.24),transparent 70%),
-    radial-gradient(12% 10% at 26% 84%,rgba(23,100,74,.24),transparent 70%);
+    radial-gradient(12% 10% at 26% 84%,rgba(23,56,100,.24),transparent 70%);
   animation:bokeh 60s ease-in-out infinite alternate;
   will-change:transform;
 }
@@ -255,7 +255,7 @@ body::after {
     radial-gradient(14% 12% at 18% 26%,rgba(236,212,138,.12),transparent 70%),
     radial-gradient(12% 10% at 82% 18%,rgba(70,123,172,.12),transparent 70%),
     radial-gradient(16% 13% at 72% 72%,rgba(236,212,138,.10),transparent 70%),
-    radial-gradient(12% 10% at 26% 84%,rgba(40,150,110,.14),transparent 70%);
+    radial-gradient(12% 10% at 26% 84%,rgba(40,88,150,.14),transparent 70%);
 }
 @keyframes bokeh {
   from { transform:translate3d(-3%,-2%,0) scale(1); }
@@ -455,7 +455,7 @@ img { max-width:100%; }
 }
 .luces i:nth-child(4n+1) { --c:#4ea1ff; --c2:#0a4a8f; --g:rgba(78,161,255,.32); }
 .luces i:nth-child(4n+2) { --c:#ffd36b; --c2:#a8741a; --g:rgba(255,211,107,.34); }
-.luces i:nth-child(4n+3) { --c:#35d49a; --c2:#0b6b48; --g:rgba(53,212,154,.30); }
+.luces i:nth-child(4n+3) { --c:#357ad4; --c2:#0b356b; --g:rgba(53,122,212,.30); }
 .luces i:nth-child(4n+4) { --c:#fff6e0; --c2:#b9a67a; --g:rgba(255,246,224,.34); }
 @keyframes parpadeo {
   0%,100% { opacity:1; transform:scale(1); }
@@ -1305,8 +1305,8 @@ img { max-width:100%; }
   background:linear-gradient(90deg,#8c6d22,#ecd48a 50%,#8c6d22);
 }
 .staff-card:nth-child(3n+2) .photo-placeholder {
-  background:radial-gradient(circle at 32% 28%,rgba(255,255,255,.7) 0 7%,#2e9c72 26%,#0a4531 100%);
-  box-shadow:0 10px 16px -8px rgba(10,69,49,.8),inset 0 -6px 10px rgba(0,0,0,.25);
+  background:radial-gradient(circle at 32% 28%,rgba(255,255,255,.7) 0 7%,#2e5e9c 26%,#0a2445 100%);
+  box-shadow:0 10px 16px -8px rgba(10,36,69,.8),inset 0 -6px 10px rgba(0,0,0,.25);
 }
 .staff-card:nth-child(3n+3) .photo-placeholder {
   background:radial-gradient(circle at 32% 28%,rgba(255,255,255,.9) 0 7%,#e8e9e7 26%,#8d9aa2 100%);
@@ -1338,7 +1338,7 @@ img { max-width:100%; }
   color:var(--text);
   font:inherit;
   font-size:.97rem;
-  box-shadow:inset 0 2px 4px rgba(14,59,44,.08);
+  box-shadow:inset 0 2px 4px rgba(14,33,59,.08);
   transition:box-shadow var(--med) var(--ease-out),border-color var(--fast) var(--ease),background-color var(--fast) var(--ease);
 }
 .field::placeholder {
@@ -1369,7 +1369,7 @@ img { max-width:100%; }
   background-repeat:no-repeat;
   background-position:1rem center;
   background-size:1.1rem;
-  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%238a9a8e' stroke-width='2.2' stroke-linecap='round'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='M20 20l-3.5-3.5'/%3E%3C/svg%3E");
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%238a919a' stroke-width='2.2' stroke-linecap='round'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='M20 20l-3.5-3.5'/%3E%3C/svg%3E");
 }
 
 .tw {
@@ -1486,9 +1486,9 @@ img { max-width:100%; }
   box-shadow:0 6px 10px -6px rgba(13,60,123,.9),inset 0 -3px 6px rgba(0,0,0,.2);
 }
 .vl li:nth-child(3n+3)::before {
-  background:radial-gradient(circle at 32% 28%,rgba(255,255,255,.75) 0 8%,#2e9c72 28%,#0a4531 100%);
+  background:radial-gradient(circle at 32% 28%,rgba(255,255,255,.75) 0 8%,#2e5e9c 28%,#0a2445 100%);
   color:#fff6dc;
-  box-shadow:0 6px 10px -6px rgba(10,69,49,.9),inset 0 -3px 6px rgba(0,0,0,.2);
+  box-shadow:0 6px 10px -6px rgba(10,36,69,.9),inset 0 -3px 6px rgba(0,0,0,.2);
 }
 
 .vl a {
@@ -1664,10 +1664,10 @@ img { max-width:100%; }
 
 .orange-folder { background:linear-gradient(160deg,#eed48a,#b8892a); color:#3a2a06; text-shadow:0 1px 0 rgba(255,255,255,.45); }
 .red-folder    { background:linear-gradient(160deg,#2f7fc9,#0d3c7b); }
-.blue-folder   { background:linear-gradient(160deg,#1f7a58,#0a3c2b); }
+.blue-folder   { background:linear-gradient(160deg,#1f467a,#0a203c); }
 [data-theme=dark] .orange-folder { background:linear-gradient(160deg,#d8b868,#8d6618); }
 [data-theme=dark] .red-folder    { background:linear-gradient(160deg,#1b6bbf,#0a2f5f); }
-[data-theme=dark] .blue-folder   { background:linear-gradient(160deg,#18694b,#072d20); }
+[data-theme=dark] .blue-folder   { background:linear-gradient(160deg,#183b69,#07172d); }
 
 .neutral-folder {
   background:linear-gradient(160deg,var(--card),var(--card2));
@@ -1988,7 +1988,7 @@ img { max-width:100%; }
   -webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M4 12.5l5 5L20 6.5' fill='none' stroke='%23000' stroke-width='3.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/contain no-repeat;
           mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M4 12.5l5 5L20 6.5' fill='none' stroke='%23000' stroke-width='3.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/contain no-repeat;
 }
-[data-theme=dark] .ben-lista--ok li::before { background:#5fd3a2; }
+[data-theme=dark] .ben-lista--ok li::before { background:#5f91d3; }
 .ben-lista li:hover {
   background-color:var(--tint);
   box-shadow:inset 3px 0 0 var(--ben-c);
@@ -1998,7 +1998,7 @@ img { max-width:100%; }
   background:var(--azul);
 }
 .ben-lista--ok li:hover::before { transform:scale(1.3) rotate(-8deg); background:var(--pino-3); }
-[data-theme=dark] .ben-lista--ok li:hover::before { background:#5fd3a2; }
+[data-theme=dark] .ben-lista--ok li:hover::before { background:#5f91d3; }
 
 .ben-pasos { counter-reset:p; }
 .ben-pasos li {
@@ -2494,7 +2494,7 @@ img { max-width:100%; }
   left:0;
   width:min(42%,34rem);
   padding:clamp(.8rem,1.5vw,1.15rem) clamp(.9rem,1.7vw,1.3rem) clamp(.8rem,1.4vw,1.1rem);
-  background:linear-gradient(165deg,rgba(14,59,44,.9),rgba(4,26,19,.92));
+  background:linear-gradient(165deg,rgba(14,33,59,.9),rgba(4,14,26,.92));
   border:1px solid rgba(236,212,138,.55);
   border-width:0 1px 1px 0;
   border-radius:0 0 var(--r-m) 0;
@@ -3131,7 +3131,7 @@ html.mdl-abierto { overflow:hidden; }
   align-items:center;
   justify-content:center;
   padding:clamp(.5rem,2.6vw,1.8rem);
-  background:rgba(3,14,10,.76);
+  background:rgba(3,8,14,.76);
   -webkit-backdrop-filter:blur(5px);
           backdrop-filter:blur(5px);
   opacity:0;
@@ -3697,7 +3697,7 @@ html.mdl-abierto { overflow:hidden; }
 @media (hover:hover) and (pointer:fine) {
   .noticia a:hover .noticia__img {
     transform:translateY(-3px);
-    box-shadow:0 0 0 4px var(--card2),0 0 0 5px var(--oro),0 14px 24px -10px rgba(14,59,44,.55);
+    box-shadow:0 0 0 4px var(--card2),0 0 0 5px var(--oro),0 14px 24px -10px rgba(14,33,59,.55);
   }
 }
 .noticia a:focus-visible { outline:3px solid var(--foco); outline-offset:6px; }
@@ -3831,18 +3831,6 @@ html.mdl-abierto { overflow:hidden; }
         Enlaces Rapidos
       </h2>
       <div id="quickLinksList"></div>
-    </section>
-
-    <section class="card rise c-noti" id="noticias" aria-labelledby="notiTitulo">
-      <h2 class="ct" id="notiTitulo">
-        <svg class="ic" aria-hidden="true"><use href="#i-news"/></svg>
-        Noticias de esta Semana
-      </h2>
-      <div class="noticia">
-        <a href="./misa.png" target="_blank" rel="noopener noreferrer" aria-label="Abrir la invitación a la Celebración Eucarística en honor a la Virgen de Guadalupe">
-          <img class="noticia__img" src="./misa.png" width="614" height="850" alt="Invitación del Grupo Hospitalario Dalinde | San Ángel Inn a la Celebración Eucarística en honor a la Virgen de Guadalupe, el 11 de diciembre a las 12:00 horas en los auditorios del Corporativo, con transmisión en vivo a todos los hospitales" decoding="async">
-        </a>
-      </div>
     </section>
 
     <section class="card rise c-imp" aria-labelledby="impTitulo">
@@ -5242,60 +5230,60 @@ document.addEventListener('DOMContentLoaded', () => {
 (function () {
   const dias = [
     {
-      fecha: "Lunes 7 de Diciembre de 2026",
+      fecha: "Lunes 14 de Diciembre de 2026",
       imagen: "./efemerides/img1.png",
-      alt: "Imagen alusiva al Día de la Aviación Civil Internacional",
-      titulo: "Día de la Aviación Civil Internacional",
-      texto: "El 7 de diciembre de 1944 se firmó en Chicago el Convenio sobre Aviación Civil Internacional, tras una conferencia a la que asistieron delegaciones de 54 naciones. Este acuerdo sentó las bases del transporte aéreo mundial y dio lugar a la creación de la Organización de Aviación Civil Internacional (OACI). Cada año la fecha recuerda la importancia de una aviación segura, eficiente y al servicio del desarrollo de los países.",
-      curioso: "La OACI instituyó este día en 1994, al cumplirse 50 años de su creación, y en 1996 la Asamblea General de las Naciones Unidas lo reconoció oficialmente."
+      alt: "Imagen alusiva a la llegada de Roald Amundsen al Polo Sur",
+      titulo: "Amundsen llega al Polo Sur (1911)",
+      texto: "El 14 de diciembre de 1911, el explorador noruego Roald Amundsen y cuatro compañeros se convirtieron en las primeras personas en llegar al Polo Sur. Cruzaron la Antártida con esquís y trineos tirados por perros, en una de las mayores hazañas de la exploración. En 2026 se cumplen 115 años de aquel logro.",
+      curioso: "La expedición británica de Robert Falcon Scott llegó al mismo punto el 17 de enero de 1912, poco más de un mes después, y encontró ahí la bandera noruega."
     },
     {
-      fecha: "Martes 8 de Diciembre de 2026",
+      fecha: "Martes 15 de Diciembre de 2026",
       imagen: "./efemerides/img2.png",
-      alt: "Imagen alusiva al nacimiento del muralista Diego Rivera",
-      titulo: "Nace Diego Rivera (1886)",
-      texto: "El 8 de diciembre de 1886 nació en la ciudad de Guanajuato Diego Rivera, uno de los grandes exponentes del muralismo mexicano. Sus obras, de carácter histórico y social, pueden verse en edificios como el Palacio Nacional y la Secretaría de Educación Pública, en la Ciudad de México. En 2026 se cumplen 140 años de su nacimiento.",
-      curioso: "Entre sus murales también hay dos pintados en 1944 en el Instituto Nacional de Cardiología, en la Ciudad de México."
+      alt: "Imagen alusiva al nacimiento del ingeniero Gustave Eiffel",
+      titulo: "Nace Gustave Eiffel (1832)",
+      texto: "El 15 de diciembre de 1832 nació en Dijon, Francia, el ingeniero Gustave Eiffel. Su empresa construyó en París la torre que lleva su nombre para la Exposición Universal de 1889, además de puentes y grandes estructuras metálicas en distintos países.",
+      curioso: "Eiffel y su equipo también diseñaron la estructura interna de hierro que sostiene a la Estatua de la Libertad, en Nueva York."
     },
     {
-      fecha: "Miércoles 9 de Diciembre de 2026",
+      fecha: "Miércoles 16 de Diciembre de 2026",
       imagen: "./efemerides/img3.png",
-      alt: "Imagen alusiva al Día Internacional contra la Corrupción",
-      titulo: "Día Internacional contra la Corrupción",
-      texto: "Cada 9 de diciembre se conmemora el Día Internacional contra la Corrupción, establecido por la Asamblea General de las Naciones Unidas en 2003. Esta fecha busca crear conciencia sobre los efectos de la corrupción y promover la integridad, la transparencia y la rendición de cuentas en las instituciones y en la sociedad.",
-      curioso: "La Convención de las Naciones Unidas contra la Corrupción se abrió a firma el 9 de diciembre de 2003 en Mérida, México, por lo que también se le conoce como Convención de Mérida. Entró en vigor en diciembre de 2005."
+      alt: "Imagen alusiva al inicio de las posadas en México",
+      titulo: "Inician las Posadas",
+      texto: "Cada 16 de diciembre comienzan en México las posadas, nueve celebraciones que se realizan hasta el día 24 y recuerdan el recorrido de María y José en busca de refugio en Belén. Entre velas, letanías, ponche y piñatas, son una de las tradiciones más queridas de la temporada.",
+      curioso: "Se originaron en 1587 en Acolman, Estado de México, cuando fray Diego de Soria obtuvo permiso del papa Sixto V para celebrar las misas de aguinaldo. La piñata tradicional de siete picos representa los siete pecados capitales."
     },
     {
-      fecha: "Jueves 10 de Diciembre de 2026",
+      fecha: "Jueves 17 de Diciembre de 2026",
       imagen: "./efemerides/img4.png",
-      alt: "Imagen alusiva al Día de los Derechos Humanos",
-      titulo: "Día de los Derechos Humanos",
-      texto: "Cada 10 de diciembre se conmemora el Día de los Derechos Humanos, en recuerdo de la aprobación de la Declaración Universal de los Derechos Humanos por la Asamblea General de las Naciones Unidas, en París, en 1948. Este documento reconoce que todas las personas nacen libres e iguales en dignidad y derechos.",
-      curioso: "Es el documento más traducido del mundo: está disponible en más de 500 idiomas y dialectos."
+      alt: "Imagen alusiva al primer vuelo de los hermanos Wright",
+      titulo: "Primer vuelo de los hermanos Wright (1903)",
+      texto: "El 17 de diciembre de 1903, cerca de Kitty Hawk, en Carolina del Norte, Orville y Wilbur Wright lograron los primeros vuelos controlados de un avión con motor. El primero, con Orville al mando, duró apenas 12 segundos y marcó el inicio de la aviación moderna.",
+      curioso: "Ese primer vuelo recorrió unos 37 metros, una distancia menor que la envergadura de un avión Boeing 747."
     },
     {
-      fecha: "Viernes 11 de Diciembre de 2026",
+      fecha: "Viernes 18 de Diciembre de 2026",
       imagen: "./efemerides/img5.png",
-      alt: "Imagen alusiva a la creación de UNICEF",
-      titulo: "Se crea UNICEF (1946)",
-      texto: "El 11 de diciembre de 1946, la Asamblea General de las Naciones Unidas creó el Fondo Internacional de Emergencia de las Naciones Unidas para la Infancia (UNICEF), con el propósito de brindar alimento y atención médica a niñas y niños afectados por la Segunda Guerra Mundial.",
-      curioso: "En 1953 se convirtió en un organismo permanente de la ONU y dejó de llevar las palabras internacional y emergencia en su nombre, aunque conservó la sigla UNICEF."
+      alt: "Imagen alusiva al Día Internacional del Migrante",
+      titulo: "Día Internacional del Migrante",
+      texto: "Cada 18 de diciembre se conmemora el Día Internacional del Migrante, proclamado por la Asamblea General de las Naciones Unidas en 2000. La fecha reconoce las aportaciones de millones de personas que viven fuera de su país y llama a respetar sus derechos y su dignidad.",
+      curioso: "Se eligió esta fecha porque el 18 de diciembre de 1990 la ONU aprobó la Convención Internacional sobre la protección de los derechos de todos los trabajadores migratorios y de sus familiares."
     },
     {
-      fecha: "Sábado 12 de Diciembre de 2026",
+      fecha: "Sábado 19 de Diciembre de 2026",
       imagen: "./efemerides/img6.png",
-      alt: "Imagen alusiva al Día de la Virgen de Guadalupe",
-      titulo: "Día de la Virgen de Guadalupe",
-      texto: "Cada 12 de diciembre se celebra en México el Día de la Virgen de Guadalupe. Según la tradición, entre el 9 y el 12 de diciembre de 1531 la Virgen María se apareció a Juan Diego en el cerro del Tepeyac, a cuyos pies se encuentra hoy la Basílica de Guadalupe, que cada año recibe a miles de peregrinos.",
-      curioso: "En 1910 el papa Pío X la proclamó Patrona de América Latina, y el 31 de julio de 2002 Juan Pablo II canonizó a Juan Diego en la Basílica de Guadalupe."
+      alt: "Imagen alusiva a Cuento de Navidad de Charles Dickens",
+      titulo: "Se publica Cuento de Navidad (1843)",
+      texto: "El 19 de diciembre de 1843 se publicó en Londres Cuento de Navidad, de Charles Dickens. La historia del avaro Ebenezer Scrooge y los espíritus que lo visitan en Nochebuena se convirtió en un clásico que invita a la generosidad y a compartir con los demás.",
+      curioso: "Dickens lo escribió en unas seis semanas y los 6,000 ejemplares de la primera edición se agotaron antes de Navidad."
     },
     {
-      fecha: "Domingo 13 de Diciembre de 2026",
+      fecha: "Domingo 20 de Diciembre de 2026",
       imagen: "./efemerides/img7.png",
-      alt: "Imagen alusiva al Centro Histórico de Morelia, Patrimonio Mundial de la UNESCO",
-      titulo: "Morelia, Patrimonio Mundial de la UNESCO (1991)",
-      texto: "El 13 de diciembre de 1991, la UNESCO inscribió el Centro Histórico de Morelia, Michoacán, en la Lista del Patrimonio Mundial. Sus calles conservan el trazado original de la ciudad y su historia arquitectónica puede leerse en más de doscientos edificios históricos.",
-      curioso: "Morelia fue fundada en 1541 con el nombre de Valladolid y en 1828 adoptó su nombre actual en honor a José María Morelos."
+      alt: "Imagen alusiva al Día Internacional de la Solidaridad Humana",
+      titulo: "Día Internacional de la Solidaridad Humana",
+      texto: "Cada 20 de diciembre se celebra el Día Internacional de la Solidaridad Humana, que recuerda la importancia de apoyarnos unos a otros para superar la pobreza y otros retos comunes. Es un valor presente todos los días en la labor de quienes cuidan la salud.",
+      curioso: "La Asamblea General de las Naciones Unidas proclamó este día en diciembre de 2005. Tres años antes había creado el Fondo Mundial de Solidaridad para contribuir a erradicar la pobreza."
     }
   ];
 
