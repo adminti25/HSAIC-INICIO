@@ -5228,62 +5228,62 @@ document.addEventListener('DOMContentLoaded', () => {
 
 <script id="alternadorEfemerides">
 (function () {
-  const dias = [
+const dias = [
     {
-      fecha: "Lunes 14 de Diciembre de 2026",
+      fecha: "Lunes 21 de Diciembre de 2026",
       imagen: "./efemerides/img1.png",
-      alt: "Imagen alusiva a la llegada de Roald Amundsen al Polo Sur",
-      titulo: "Amundsen llega al Polo Sur (1911)",
-      texto: "El 14 de diciembre de 1911, el explorador noruego Roald Amundsen y cuatro compañeros se convirtieron en las primeras personas en llegar al Polo Sur. Cruzaron la Antártida con esquís y trineos tirados por perros, en una de las mayores hazañas de la exploración. En 2026 se cumplen 115 años de aquel logro.",
-      curioso: "La expedición británica de Robert Falcon Scott llegó al mismo punto el 17 de enero de 1912, poco más de un mes después, y encontró ahí la bandera noruega."
+      alt: "Imagen alusiva al solsticio de invierno",
+      titulo: "Solsticio de invierno",
+      texto: "El 21 de diciembre de 2026 ocurre el solsticio de invierno, a las 14:50 horas del centro de México. Es el momento en que el Sol alcanza su punto más austral en el cielo: en el hemisferio norte marca el inicio del invierno y la noche más larga del año, mientras que en el hemisferio sur comienza el verano.",
+      curioso: "Aunque el 21 de diciembre es el día más corto del año, el atardecer más temprano ya ocurrió a inicios de diciembre y el amanecer más tardío llegará hasta principios de enero."
     },
     {
-      fecha: "Martes 15 de Diciembre de 2026",
+      fecha: "Martes 22 de Diciembre de 2026",
       imagen: "./efemerides/img2.png",
-      alt: "Imagen alusiva al nacimiento del ingeniero Gustave Eiffel",
-      titulo: "Nace Gustave Eiffel (1832)",
-      texto: "El 15 de diciembre de 1832 nació en Dijon, Francia, el ingeniero Gustave Eiffel. Su empresa construyó en París la torre que lleva su nombre para la Exposición Universal de 1889, además de puentes y grandes estructuras metálicas en distintos países.",
-      curioso: "Eiffel y su equipo también diseñaron la estructura interna de hierro que sostiene a la Estatua de la Libertad, en Nueva York."
+      alt: "Imagen alusiva a las primeras luces eléctricas de Navidad",
+      titulo: "Se encienden las primeras luces eléctricas de Navidad (1882)",
+      texto: "El 22 de diciembre de 1882, Edward H. Johnson, vicepresidente de la compañía eléctrica de Thomas Edison, iluminó en su casa de Nueva York el primer árbol navideño con luces eléctricas: 80 focos rojos, blancos y azules conectados a mano. Hasta entonces los árboles se alumbraban con velas, con el riesgo de incendio que eso implicaba. En 2026 se cumplen 144 años.",
+      curioso: "El árbol de Johnson giraba sobre una base accionada por un generador. En 1903, General Electric comenzó a vender juegos de luces navideñas ya armados, mucho más accesibles."
     },
     {
-      fecha: "Miércoles 16 de Diciembre de 2026",
+      fecha: "Miércoles 23 de Diciembre de 2026",
       imagen: "./efemerides/img3.png",
-      alt: "Imagen alusiva al inicio de las posadas en México",
-      titulo: "Inician las Posadas",
-      texto: "Cada 16 de diciembre comienzan en México las posadas, nueve celebraciones que se realizan hasta el día 24 y recuerdan el recorrido de María y José en busca de refugio en Belén. Entre velas, letanías, ponche y piñatas, son una de las tradiciones más queridas de la temporada.",
-      curioso: "Se originaron en 1587 en Acolman, Estado de México, cuando fray Diego de Soria obtuvo permiso del papa Sixto V para celebrar las misas de aguinaldo. La piñata tradicional de siete picos representa los siete pecados capitales."
+      alt: "Imagen alusiva al primer trasplante de riñón exitoso",
+      titulo: "Primer trasplante de riñón exitoso (1954)",
+      texto: "El 23 de diciembre de 1954, en el Hospital Peter Bent Brigham de Boston, el cirujano Joseph Murray y su equipo realizaron con éxito el primer trasplante de riñón, entre los gemelos idénticos Ronald y Richard Herrick. La operación duró cinco horas y media y abrió la puerta a la era de los trasplantes de órganos. Por su trabajo, Murray recibió el Premio Nobel de Fisiología o Medicina en 1990.",
+      curioso: "Al ser gemelos idénticos, el cuerpo de Richard no rechazó el riñón de su hermano, y vivió ocho años más. El rechazo era el gran obstáculo de los primeros intentos de trasplante."
     },
     {
-      fecha: "Jueves 17 de Diciembre de 2026",
+      fecha: "Jueves 24 de Diciembre de 2026",
       imagen: "./efemerides/img4.png",
-      alt: "Imagen alusiva al primer vuelo de los hermanos Wright",
-      titulo: "Primer vuelo de los hermanos Wright (1903)",
-      texto: "El 17 de diciembre de 1903, cerca de Kitty Hawk, en Carolina del Norte, Orville y Wilbur Wright lograron los primeros vuelos controlados de un avión con motor. El primero, con Orville al mando, duró apenas 12 segundos y marcó el inicio de la aviación moderna.",
-      curioso: "Ese primer vuelo recorrió unos 37 metros, una distancia menor que la envergadura de un avión Boeing 747."
+      alt: "Imagen alusiva a la Nochebuena",
+      titulo: "Nochebuena",
+      texto: "Cada 24 de diciembre se celebra la Nochebuena, la víspera de Navidad. En México es la noche en que terminan las posadas y las familias se reúnen para cenar, convivir y esperar juntas la medianoche.",
+      curioso: "La flor de Nochebuena es originaria de México. Los pueblos prehispánicos la llamaban cuetlaxóchitl, que significa «flor que se marchita», y en el siglo XIX el diplomático estadounidense Joel R. Poinsett la llevó a su país, donde hoy se le conoce como poinsettia."
     },
     {
-      fecha: "Viernes 18 de Diciembre de 2026",
+      fecha: "Viernes 25 de Diciembre de 2026",
       imagen: "./efemerides/img5.png",
-      alt: "Imagen alusiva al Día Internacional del Migrante",
-      titulo: "Día Internacional del Migrante",
-      texto: "Cada 18 de diciembre se conmemora el Día Internacional del Migrante, proclamado por la Asamblea General de las Naciones Unidas en 2000. La fecha reconoce las aportaciones de millones de personas que viven fuera de su país y llama a respetar sus derechos y su dignidad.",
-      curioso: "Se eligió esta fecha porque el 18 de diciembre de 1990 la ONU aprobó la Convención Internacional sobre la protección de los derechos de todos los trabajadores migratorios y de sus familiares."
+      alt: "Imagen alusiva a la Navidad",
+      titulo: "Navidad",
+      texto: "Cada 25 de diciembre se celebra la Navidad, que conmemora el nacimiento de Jesús. Es una de las fiestas más importantes del año: en México y en gran parte del mundo es día de descanso y se vive en familia, con la cena, los regalos y las tradiciones de la temporada.",
+      curioso: "Los registros más antiguos de la Navidad celebrada el 25 de diciembre vienen de Roma y se remontan al año 336, hace casi 1,700 años."
     },
     {
-      fecha: "Sábado 19 de Diciembre de 2026",
+      fecha: "Sábado 26 de Diciembre de 2026",
       imagen: "./efemerides/img6.png",
-      alt: "Imagen alusiva a Cuento de Navidad de Charles Dickens",
-      titulo: "Se publica Cuento de Navidad (1843)",
-      texto: "El 19 de diciembre de 1843 se publicó en Londres Cuento de Navidad, de Charles Dickens. La historia del avaro Ebenezer Scrooge y los espíritus que lo visitan en Nochebuena se convirtió en un clásico que invita a la generosidad y a compartir con los demás.",
-      curioso: "Dickens lo escribió en unas seis semanas y los 6,000 ejemplares de la primera edición se agotaron antes de Navidad."
+      alt: "Imagen alusiva al descubrimiento del radio por los Curie",
+      titulo: "Los Curie anuncian el descubrimiento del radio (1898)",
+      texto: "El 26 de diciembre de 1898, Marie y Pierre Curie, junto con Gustave Bémont, anunciaron ante la Academia de Ciencias de Francia el descubrimiento del radio, un elemento nuevo y muy radiactivo hallado en la pechblenda, un mineral de uranio. Con el tiempo, sus propiedades abrieron paso a la radioterapia para tratar el cáncer. En 2026 se cumplen 128 años de aquel anuncio.",
+      curioso: "El cuaderno donde Pierre Curie anotó por primera vez la palabra «radium» sigue siendo altamente radiactivo más de un siglo después."
     },
     {
-      fecha: "Domingo 20 de Diciembre de 2026",
+      fecha: "Domingo 27 de Diciembre de 2026",
       imagen: "./efemerides/img7.png",
-      alt: "Imagen alusiva al Día Internacional de la Solidaridad Humana",
-      titulo: "Día Internacional de la Solidaridad Humana",
-      texto: "Cada 20 de diciembre se celebra el Día Internacional de la Solidaridad Humana, que recuerda la importancia de apoyarnos unos a otros para superar la pobreza y otros retos comunes. Es un valor presente todos los días en la labor de quienes cuidan la salud.",
-      curioso: "La Asamblea General de las Naciones Unidas proclamó este día en diciembre de 2005. Tres años antes había creado el Fondo Mundial de Solidaridad para contribuir a erradicar la pobreza."
+      alt: "Imagen alusiva al nacimiento de Louis Pasteur",
+      titulo: "Nace Louis Pasteur (1822)",
+      texto: "El 27 de diciembre de 1822 nació en Dole, Francia, Louis Pasteur. Químico y microbiólogo, estudió la fermentación y el papel de los microbios en las enfermedades, creó la pasteurización y desarrolló vacunas contra el ántrax y la rabia. En 2026 se cumplen 204 años de su nacimiento.",
+      curioso: "Al inaugurarse en 1888 el Instituto Pasteur de París, Pasteur proclamó que la ciencia no tiene patria."
     }
   ];
 
