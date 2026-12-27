@@ -3703,6 +3703,14 @@ html.mdl-abierto { overflow:hidden; }
 .noticia a:focus-visible { outline:3px solid var(--foco); outline-offset:6px; }
 </style>
 <link rel="stylesheet" href="./mejoras.css">
+<link rel="stylesheet" href="nieve-reyes.css">
+<link rel="stylesheet" href="pulido.css">
+<link rel="stylesheet" href="globo.css">
+<link rel="stylesheet" href="lujo.css">
+<link rel="stylesheet" href="regalo.css">
+<link rel="stylesheet" href="carta.css">
+<link rel="stylesheet" href="aparecer.css">
+<link rel="stylesheet" href="animaciones.css">
 </head>
 
 <body>
@@ -3775,7 +3783,7 @@ html.mdl-abierto { overflow:hidden; }
 
 <header class="top rise">
   <img alt="Hospital San Ángel Inn Chapultepec" src="./logo-image.jpg">
-  <p class="top__saludo" aria-hidden="true">Felices Fiestas</p>
+  <p class="top__saludo" aria-hidden="true">Feliz Año Nuevo y Feliz Dia de Reyes</p>
 
   <div class="theme" role="group" aria-label="Tema de apariencia">
     <button type="button" data-theme-set="light" aria-label="Tema claro" title="Claro">
@@ -3793,12 +3801,12 @@ html.mdl-abierto { overflow:hidden; }
 
 <div class="layout">
 
-  <section class="portada rise" aria-label="Navidad de 1916: médicos y enfermeras atendiendo a 915 pacientes">
-    <img class="portada__img" src="./rev.png" alt="Sala de hospital decorada con guirnaldas y un árbol de Navidad, con médicos, enfermeras y pacientes en sus camas durante la Navidad de 1916" decoding="async">
+  <section class="portada rise" aria-label="Inicio de año y Día de Reyes en el hospital">
+    <img class="portada__img" src="./rev.png" alt="Sala infantil de un hospital antiguo donde enfermeras y jóvenes uniformadas entregan juguetes a niños" decoding="async">
     <div class="portada__texto">
-      <h2 class="portada__titulo">Navidad de 1916: médicos y enfermeras atendiendo a 915 pacientes</h2>
-      <p>En el Hospital St. Thomas de Londres, durante la Primera Guerra Mundial, el personal médico y de enfermería organizó actividades para animar a 915 enfermos y soldados heridos. Muchos trabajadores sacrificaron su propia celebración para acompañarlos.</p>
-      <p class="portada__mensaje"><strong>Mensaje:</strong> La vocación de cuidar no descansa en Navidad.</p>
+      <h2 class="portada__titulo">Inicio de año y Día de Reyes</h2>
+      <p>A principios de 1900, cuando un niño pasaba las fiestas en el hospital, las enfermeras procuraban que el 6 de enero no pasara de largo. Reunían muñecas y juguetes sencillos y los entregaban cama por cama, para que ningún pequeño se quedara sin Reyes.</p>
+      <p class="portada__mensaje"><strong>Mensaje:</strong> El año comienza cuidando y regalando sonrisas.</p>
     </div>
   </section>
 
@@ -5230,60 +5238,61 @@ document.addEventListener('DOMContentLoaded', () => {
 (function () {
 const dias = [
     {
-      fecha: "Lunes 21 de Diciembre de 2026",
+      fecha: "Lunes 28 de Diciembre de 2026",
       imagen: "./efemerides/img1.png",
-      alt: "Imagen alusiva al solsticio de invierno",
-      titulo: "Solsticio de invierno",
-      texto: "El 21 de diciembre de 2026 ocurre el solsticio de invierno, a las 14:50 horas del centro de México. Es el momento en que el Sol alcanza su punto más austral en el cielo: en el hemisferio norte marca el inicio del invierno y la noche más larga del año, mientras que en el hemisferio sur comienza el verano.",
-      curioso: "Aunque el 21 de diciembre es el día más corto del año, el atardecer más temprano ya ocurrió a inicios de diciembre y el amanecer más tardío llegará hasta principios de enero."
+      alt: "Imagen alusiva a la primera función de cine de los hermanos Lumière",
+      titulo: "Primera función pública de cine (1895)",
+      texto: "El 28 de diciembre de 1895, los hermanos Auguste y Louis Lumière ofrecieron en el Salón Indio del Grand Café de París la primera función de pago con su cinematógrafo. Se proyectaron varias películas muy breves, entre ellas la salida de los obreros de la fábrica Lumière. Esta fecha se considera el nacimiento del cine como espectáculo. En 2026 se cumplen 131 años.",
+      curioso: "A la primera función asistieron poco más de treinta personas, que pagaron un franco por la entrada. En pocas semanas, las filas para verla eran enormes."
     },
     {
-      fecha: "Martes 22 de Diciembre de 2026",
+      fecha: "Martes 29 de Diciembre de 2026",
       imagen: "./efemerides/img2.png",
-      alt: "Imagen alusiva a las primeras luces eléctricas de Navidad",
-      titulo: "Se encienden las primeras luces eléctricas de Navidad (1882)",
-      texto: "El 22 de diciembre de 1882, Edward H. Johnson, vicepresidente de la compañía eléctrica de Thomas Edison, iluminó en su casa de Nueva York el primer árbol navideño con luces eléctricas: 80 focos rojos, blancos y azules conectados a mano. Hasta entonces los árboles se alumbraban con velas, con el riesgo de incendio que eso implicaba. En 2026 se cumplen 144 años.",
-      curioso: "El árbol de Johnson giraba sobre una base accionada por un generador. En 1903, General Electric comenzó a vender juegos de luces navideñas ya armados, mucho más accesibles."
+      alt: "Imagen alusiva al nacimiento de Venustiano Carranza",
+      titulo: "Nace Venustiano Carranza (1859)",
+      texto: "El 29 de diciembre de 1859 nació en Cuatro Ciénegas, Coahuila, Venustiano Carranza, una de las figuras principales de la Revolución Mexicana. Encabezó el Ejército Constitucionalista, fue presidente de México e impulsó la Constitución de 1917. En 2026 se cumplen 167 años de su nacimiento.",
+      curioso: "En 1913 proclamó el Plan de Guadalupe, con el que desconoció al gobierno de Victoriano Huerta y tomó el título de Primer Jefe del Ejército Constitucionalista."
     },
     {
-      fecha: "Miércoles 23 de Diciembre de 2026",
+      fecha: "Miércoles 30 de Diciembre de 2026",
       imagen: "./efemerides/img3.png",
-      alt: "Imagen alusiva al primer trasplante de riñón exitoso",
-      titulo: "Primer trasplante de riñón exitoso (1954)",
-      texto: "El 23 de diciembre de 1954, en el Hospital Peter Bent Brigham de Boston, el cirujano Joseph Murray y su equipo realizaron con éxito el primer trasplante de riñón, entre los gemelos idénticos Ronald y Richard Herrick. La operación duró cinco horas y media y abrió la puerta a la era de los trasplantes de órganos. Por su trabajo, Murray recibió el Premio Nobel de Fisiología o Medicina en 1990.",
-      curioso: "Al ser gemelos idénticos, el cuerpo de Richard no rechazó el riñón de su hermano, y vivió ocho años más. El rechazo era el gran obstáculo de los primeros intentos de trasplante."
+      alt: "Imagen alusiva al nacimiento de Rudyard Kipling",
+      titulo: "Nace Rudyard Kipling (1865)",
+      texto: "El 30 de diciembre de 1865 nació en Bombay, India, el escritor británico Rudyard Kipling, autor de «El libro de la selva», «Kim» y numerosos cuentos y poemas. En 1907 recibió el Premio Nobel de Literatura. En 2026 se cumplen 161 años de su nacimiento.",
+      curioso: "Kipling recibió el Nobel a los 41 años y sigue siendo la persona más joven en ganar el de Literatura."
     },
     {
-      fecha: "Jueves 24 de Diciembre de 2026",
+      fecha: "Jueves 31 de Diciembre de 2026",
       imagen: "./efemerides/img4.png",
-      alt: "Imagen alusiva a la Nochebuena",
-      titulo: "Nochebuena",
-      texto: "Cada 24 de diciembre se celebra la Nochebuena, la víspera de Navidad. En México es la noche en que terminan las posadas y las familias se reúnen para cenar, convivir y esperar juntas la medianoche.",
-      curioso: "La flor de Nochebuena es originaria de México. Los pueblos prehispánicos la llamaban cuetlaxóchitl, que significa «flor que se marchita», y en el siglo XIX el diplomático estadounidense Joel R. Poinsett la llevó a su país, donde hoy se le conoce como poinsettia."
+      alt: "Imagen alusiva a la celebración de Fin de Año",
+      titulo: "Fin de Año",
+      texto: "Cada 31 de diciembre se celebra la Nochevieja, la última noche del año. En México las familias se reúnen para cenar, brindar y recibir juntas el Año Nuevo, con buenos deseos y propósitos para los próximos doce meses.",
+      curioso: "A la medianoche es tradición comer doce uvas, una por cada campanada, pidiendo un deseo para cada mes del año."
     },
     {
-      fecha: "Viernes 25 de Diciembre de 2026",
+      fecha: "Viernes 1 de Enero de 2027",
       imagen: "./efemerides/img5.png",
-      alt: "Imagen alusiva a la Navidad",
-      titulo: "Navidad",
-      texto: "Cada 25 de diciembre se celebra la Navidad, que conmemora el nacimiento de Jesús. Es una de las fiestas más importantes del año: en México y en gran parte del mundo es día de descanso y se vive en familia, con la cena, los regalos y las tradiciones de la temporada.",
-      curioso: "Los registros más antiguos de la Navidad celebrada el 25 de diciembre vienen de Roma y se remontan al año 336, hace casi 1,700 años."
+      alt: "Imagen alusiva al Año Nuevo",
+      titulo: "Año Nuevo",
+      texto: "El 1 de enero comienza el año 2027 en el calendario gregoriano. Es día de descanso obligatorio en México y una fecha para compartir en familia, descansar y empezar el año con nuevas metas.",
+      curioso: "El mes de enero debe su nombre a Jano, el dios romano de los comienzos, representado con dos rostros: uno que mira al pasado y otro al futuro."
     },
     {
-      fecha: "Sábado 26 de Diciembre de 2026",
+      fecha: "Sábado 2 de Enero de 2027",
       imagen: "./efemerides/img6.png",
-      alt: "Imagen alusiva al descubrimiento del radio por los Curie",
-      titulo: "Los Curie anuncian el descubrimiento del radio (1898)",
-      texto: "El 26 de diciembre de 1898, Marie y Pierre Curie, junto con Gustave Bémont, anunciaron ante la Academia de Ciencias de Francia el descubrimiento del radio, un elemento nuevo y muy radiactivo hallado en la pechblenda, un mineral de uranio. Con el tiempo, sus propiedades abrieron paso a la radioterapia para tratar el cáncer. En 2026 se cumplen 128 años de aquel anuncio.",
-      curioso: "El cuaderno donde Pierre Curie anotó por primera vez la palabra «radium» sigue siendo altamente radiactivo más de un siglo después."
-    },
+      alt: "Imagen alusiva al lanzamiento de la sonda Luna 1",
+      titulo: "Lanzamiento de la sonda Luna 1 (1959)",
+      texto: "El 2 de enero de 1959, la Unión Soviética lanzó Luna 1, la primera nave que logró escapar de la gravedad terrestre y pasar cerca de la Luna. Sus mediciones confirmaron la existencia del viento solar. En 2027 se cumplen 68 años.",
+      curioso: "La sonda debía impactar en la Luna, pero falló por unos 6,000 kilómetros y terminó en órbita alrededor del Sol."
+    }
+    ,
     {
-      fecha: "Domingo 27 de Diciembre de 2026",
+      fecha: "Domingo 3 de Enero de 2027",
       imagen: "./efemerides/img7.png",
-      alt: "Imagen alusiva al nacimiento de Louis Pasteur",
-      titulo: "Nace Louis Pasteur (1822)",
-      texto: "El 27 de diciembre de 1822 nació en Dole, Francia, Louis Pasteur. Químico y microbiólogo, estudió la fermentación y el papel de los microbios en las enfermedades, creó la pasteurización y desarrolló vacunas contra el ántrax y la rabia. En 2026 se cumplen 204 años de su nacimiento.",
-      curioso: "Al inaugurarse en 1888 el Instituto Pasteur de París, Pasteur proclamó que la ciencia no tiene patria."
+      alt: "Imagen alusiva al nacimiento de J. R. R. Tolkien",
+      titulo: "Nace J. R. R. Tolkien (1892)",
+      texto: "El 3 de enero de 1892 nació en Bloemfontein, en la actual Sudáfrica, J. R. R. Tolkien, escritor y filólogo británico, autor de «El hobbit» y «El señor de los anillos». Su obra marcó la literatura fantástica moderna. En 2027 se cumplen 135 años de su nacimiento.",
+      curioso: "Tolkien inventó idiomas completos, como el quenya y el sindarin, con su propia gramática, y construyó buena parte de su mundo para darles una historia."
     }
   ];
 
@@ -5951,5 +5960,12 @@ const dias = [
 </script>
 
 <script src="./mejoras.js" defer></script>
+<script src="nieve-reyes.js" defer></script>
+<script src="pulido.js" defer></script>
+<script src="globo.js" defer></script>
+<script src="regalo.js" defer></script>
+<script src="carta.js" defer></script>
+<script src="aparecer.js" defer></script>
+<script src="animaciones.js" defer></script>
 </body>
 </html>

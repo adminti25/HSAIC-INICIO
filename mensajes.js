@@ -1,20 +1,19 @@
 (function () {
   var MENSAJES = [
-    '¡Hola! De parte del área de TI te deseamos una excelente Navidad y un próspero Año Nuevo',
-    'Levantar tu ticket sería un buen regalo de Navidad',
-    'Santa no tiene acceso a producción, pero TI sí. ¡Feliz Navidad!',
-    'Mi lista de deseos: contraseñas seguras y cero "se me olvidó mi clave".',
-    '¿Ya reiniciaste tu equipo? Es el mejor regalo para el área de TI.',
-    'Que tu Navidad no tenga caídas de red ni pantallas azules',
-    'Año nuevo, contraseña nueva. ¡Cámbiala y no la compartas!',
-    'Tu red está más estable que el árbol de Navidad. ¡Felices fiestas!',
-    'Respalda tus archivos: el mejor propósito de Año Nuevo',
-    'Ni Santa te pide tu contraseña. No abras correos sospechosos'
+    'Les escribo de parte del área de TI para pedirles un feliz Día de Reyes y un excelente inicio de año para todos.',
+    'Este año quiero contraseñas seguras y cero “se me olvidó mi clave”.',
+    'Tráiganme usuarios que levanten su ticket antes de llamar, por favor.',
+    'Que nadie se levante de su lugar sin bloquear su equipo.',
+    'Por favor, cables ordenados y todo el hospital en línea.',
+    'Que a nadie le lleguen correos sospechosos; y si llegan, que nos avisen.',
+    'Prometo no pedirle a nadie su contraseña. ¡Que nadie la comparta!',
+    'Que en este año nuevo todos estrenen contraseña nueva.',
+    'Tráigannos respaldos completos desde el primer día del año.',
+    'Y para todo el personal de enfermería, el mejor regalo: ¡felicidades y gracias!'
   ];
 
   var INTERVALO = 10000;
   var DURACION = 8000;
-  var VELOCIDAD = 28;
   var INICIO = 800;
 
   var TOPES = {
@@ -25,30 +24,23 @@
   };
 
   var css = [
-    '.ti-msg{position:fixed;left:0;top:0;z-index:10000;width:max-content;min-width:176px;max-width:min(264px,calc(100vw - 16px));padding-bottom:10px;pointer-events:none;font-family:"Cascadia Mono","SF Mono","Consolas","Roboto Mono","Courier New",monospace;will-change:transform}',
+    '@font-face{font-family:"RrCarta";src:url(./fonts/caveat-latin-500-normal.woff2) format("woff2");font-weight:500;font-display:swap}',
+    '@font-face{font-family:"RrCarta";src:url(./fonts/caveat-latin-700-normal.woff2) format("woff2");font-weight:700;font-display:swap}',
+    '@font-face{font-family:"RrFirma";src:url(./fonts/great-vibes-latin-400-normal.woff2) format("woff2");font-display:swap}',
+    '.ti-msg{position:fixed;left:0;top:0;z-index:10000;width:min(272px,calc(100vw - 16px));padding-bottom:10px;pointer-events:none;font-family:"RrCarta","Segoe Print","Bradley Hand",cursive;color-scheme:only light}',
     '.ti-msg.ti-abajo{padding-bottom:0;padding-top:10px}',
-    '.ti-card{position:relative;opacity:0;transform:translateY(8px) scale(.94);transform-origin:50% 100%;transition:opacity .22s ease,transform .22s cubic-bezier(.2,.9,.3,1.2);filter:drop-shadow(0 0 7px rgba(0,214,255,.45)) drop-shadow(0 6px 10px rgba(0,0,0,.4))}',
-    '.ti-abajo .ti-card{transform-origin:50% 0;transform:translateY(-8px) scale(.94)}',
-    '.ti-msg.ti-on .ti-card{opacity:1;transform:none}',
-    '.ti-frame{background:linear-gradient(135deg,#27e0ff,#1b7cff 60%,#27e0ff);padding:1px;clip-path:polygon(11px 0,100% 0,100% calc(100% - 11px),calc(100% - 11px) 100%,0 100%,0 11px)}',
-    '.ti-inner{position:relative;background:linear-gradient(180deg,#0c1d33,#07111f);clip-path:polygon(10px 0,100% 0,100% calc(100% - 10px),calc(100% - 10px) 100%,0 100%,0 10px);overflow:hidden}',
-    '.ti-inner::before{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(39,224,255,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(39,224,255,.06) 1px,transparent 1px);background-size:12px 12px;pointer-events:none}',
-    '.ti-inner::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(180deg,rgba(255,255,255,.035) 0,rgba(255,255,255,.035) 1px,transparent 1px,transparent 3px);pointer-events:none}',
-    '.ti-head{position:relative;display:flex;align-items:center;gap:6px;padding:4px 10px 4px 14px;background:rgba(39,224,255,.12);border-bottom:1px solid rgba(39,224,255,.35);font-size:9.5px;letter-spacing:1.6px;font-weight:700;color:#27e0ff;text-transform:uppercase}',
-    '.ti-dot{width:6px;height:6px;border-radius:50%;background:#3dff9b;box-shadow:0 0 6px #3dff9b;animation:ti-pulso 1.2s ease-in-out infinite}',
-    '.ti-tag{margin-left:auto;color:rgba(160,225,255,.5);font-weight:400;letter-spacing:1px}',
-    '.ti-body{position:relative;padding:9px 13px 11px 14px;font-size:12.5px;line-height:1.5;color:#d9f7ff;text-shadow:0 0 6px rgba(39,224,255,.35);overflow-wrap:anywhere}',
-    '.ti-body::before{content:"> ";color:#27e0ff;font-weight:700}',
-    '.ti-resto{visibility:hidden}',
-    '.ti-cursor{display:inline-block;width:7px;height:13px;margin:0 1px -2px;background:#27e0ff;box-shadow:0 0 6px #27e0ff;animation:ti-parpadeo .9s steps(2,start) infinite}',
-    '.ti-tail{position:absolute;bottom:-9px;left:var(--ti-tx,50%);width:16px;height:10px;margin-left:-8px}',
-    '.ti-tail::before,.ti-tail::after{content:"";position:absolute;left:50%;transform:translateX(-50%)}',
-    '.ti-tail::before{top:0;width:16px;height:10px;background:#1b9dff;clip-path:polygon(0 0,100% 0,50% 100%)}',
-    '.ti-tail::after{top:0;width:12px;height:7.5px;background:#07111f;clip-path:polygon(0 0,100% 0,50% 100%)}',
-    '.ti-abajo .ti-tail{bottom:auto;top:-9px;transform:rotate(180deg)}',
-    '@keyframes ti-parpadeo{to{opacity:0}}',
-    '@keyframes ti-pulso{50%{opacity:.35}}',
-    '@media (max-width:768px){.ti-body{font-size:11.5px}}'
+    '.ti-card{position:relative;opacity:0;transform:translateY(10px) rotate(-5deg) scale(.86);transform-origin:50% 100%;transition:opacity .28s ease,transform .4s cubic-bezier(.2,.9,.3,1.25)}',
+    '.ti-abajo .ti-card{transform-origin:50% 0;transform:translateY(-10px) rotate(5deg) scale(.86)}',
+    '.ti-msg.ti-on .ti-card{opacity:1;transform:rotate(-1.2deg)}',
+    '.ti-papel{position:relative;z-index:0;padding:17px 26px 17px 25px;color:#43260e}',
+    '.ti-papel::before{content:"";position:absolute;inset:0;z-index:-1;background:url(./reyes/pergamino.webp) center/100% 100% no-repeat;filter:drop-shadow(0 2px 2px rgba(40,20,0,.45)) drop-shadow(0 10px 14px rgba(0,0,0,.38))}',
+    '.ti-head{font-family:"RrFirma","RrCarta",cursive;font-size:22px;line-height:1.25;color:#7c1d22;white-space:nowrap}',
+    '.ti-body{margin-top:3px;font-size:17px;font-weight:500;line-height:1.16;overflow-wrap:anywhere}',
+    '.ti-firma{margin-top:9px;padding-right:40px;font-size:14.5px;font-weight:700;line-height:1.1;color:#6b4320}',
+    '.ti-sello{position:absolute;right:11px;bottom:2px;width:37px;height:37px;background:url(./reyes/sello.webp) center/contain no-repeat;filter:drop-shadow(0 2px 2px rgba(0,0,0,.4))}',
+    '.ti-tail{position:absolute;bottom:-8px;left:var(--ti-tx,50%);width:18px;height:11px;margin-left:-9px;background:linear-gradient(#e6cd97,#c9a566);clip-path:polygon(0 0,100% 0,46% 100%)}',
+    '.ti-abajo .ti-tail{bottom:auto;top:-8px;transform:rotate(180deg)}',
+    '@media (max-width:768px){.ti-msg{width:min(236px,calc(100vw - 16px))}.ti-papel{padding:14px 22px 14px 21px}.ti-head{font-size:18.5px}.ti-body{font-size:15px}.ti-firma{margin-top:8px;font-size:13px;padding-right:34px}.ti-sello{width:30px;height:30px;right:9px}}'
   ].join('');
 
   var estilo = document.createElement('style');
@@ -58,35 +50,25 @@
   var caja = document.createElement('div');
   caja.className = 'ti-msg';
   caja.innerHTML =
-    '<div class="ti-card"><div class="ti-frame"><div class="ti-inner">' +
-    '<div class="ti-head"><span class="ti-dot"></span><span>Área de TI</span><span class="ti-tag">// msg</span></div>' +
-    '<div class="ti-body"><span class="ti-escrito"></span><span class="ti-cursor"></span><span class="ti-resto"></span></div>' +
-    '</div></div><div class="ti-tail"></div></div>';
+    '<div class="ti-card"><div class="ti-papel">' +
+    '<div class="ti-head">Queridos Reyes Magos:</div>' +
+    '<div class="ti-body"></div>' +
+    '<div class="ti-firma">Con cariño, el área de TI</div>' +
+    '<span class="ti-sello"></span>' +
+    '</div><div class="ti-tail"></div></div>';
   document.body.appendChild(caja);
 
-  var escrito = caja.querySelector('.ti-escrito');
-  var resto = caja.querySelector('.ti-resto');
+  var cuerpo = caja.querySelector('.ti-body');
   var indice = 0;
-  var escritor = null;
   var ocultador = null;
   var abajo = false;
   var yActual = null;
 
   function mostrar() {
-    var letras = Array.from(MENSAJES[indice % MENSAJES.length]);
+    cuerpo.textContent = MENSAJES[indice % MENSAJES.length];
     indice++;
-    var n = 0;
-    clearInterval(escritor);
     clearTimeout(ocultador);
-    escrito.textContent = '';
-    resto.textContent = letras.join('');
     caja.classList.add('ti-on');
-    escritor = setInterval(function () {
-      n++;
-      escrito.textContent = letras.slice(0, n).join('');
-      resto.textContent = letras.slice(n).join('');
-      if (n >= letras.length) clearInterval(escritor);
-    }, VELOCIDAD);
     ocultador = setTimeout(function () {
       caja.classList.remove('ti-on');
     }, DURACION);

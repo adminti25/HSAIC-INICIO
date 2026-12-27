@@ -1,0 +1,31 @@
+:root { --filete:linear-gradient(90deg,transparent,#a8822f 16%,#f7e7b0 50%,#a8822f 84%,transparent); }
+::selection { background:#c9a24a; color:#0a1a33; }
+html { scrollbar-color:#b8933f transparent; scrollbar-width:thin; }
+.layout .card { border-color:rgba(184,145,60,.55); box-shadow:0 1px 1px rgba(14,33,59,.05),0 8px 18px -10px rgba(14,33,59,.2),0 28px 48px -30px rgba(14,33,59,.35); }
+.layout .card::before { inset:5px; border-color:rgba(184,145,60,.32); box-shadow:inset 0 0 0 3px rgba(255,255,255,.35); }
+.layout .card::after { opacity:.6; scale:.8; }
+.layout .card:hover::before { border-color:rgba(184,145,60,.75); }
+.layout .ct, .layout #tituloEfemerides { font-weight:600; letter-spacing:.14em; background-image:linear-gradient(90deg,#b8913c,rgba(236,212,138,.8) 40%,rgba(201,162,74,0)); background-size:100% 1px; }
+.layout .card:hover .ct { background-size:100% 1px; }
+.layout .ct::after, .layout #tituloEfemerides::after { -webkit-mask:none; mask:none; width:7px; height:7px; rotate:45deg; margin-right:.2rem; background:linear-gradient(135deg,#f7e7b0,#a8822f); box-shadow:0 0 0 3px transparent,0 0 0 4px rgba(184,145,60,.55); }
+.layout .ct .ic { box-shadow:0 0 0 3px var(--card),0 0 0 4px rgba(184,145,60,.55),0 6px 12px -6px rgba(14,33,59,.5); }
+.layout .card:hover .ct .ic { transform:none; }
+.layout .portada { border-color:#b8913c; box-shadow:0 0 0 4px var(--card),0 0 0 5px rgba(184,145,60,.6),0 30px 50px -30px rgba(14,33,59,.5); }
+.layout .portada::before, .layout .ben-lema::before, #vistaSemanalEfemeride::before, .mdl-ef::before { height:2px; background:var(--filete); }
+.layout .ben-lema::before { height:1px; }
+.layout .tw th { letter-spacing:.2em; font-size:.68rem; color:#f3dc9a; border-bottom:1px solid #b8913c; }
+.layout .tw td { padding-block:.68rem; border-bottom:1px solid rgba(184,145,60,.2); }
+.layout .tw td:last-child { font-variant-numeric:tabular-nums lining-nums; letter-spacing:.08em; }
+.layout .search input, .layout .field input { border-color:rgba(184,145,60,.45); }
+.layout .acc > a { border:1px solid rgba(212,175,88,.75); box-shadow:inset 0 0 0 4px rgba(255,255,255,.06),inset 0 0 0 5px rgba(236,212,138,.45),0 14px 26px -18px rgba(14,33,59,.7); letter-spacing:.14em; }
+.layout .c-mant .vl li { border:1px solid rgba(212,175,88,.7); box-shadow:0 12px 22px -16px rgba(14,33,59,.75); }
+.layout .c-mant .vl li:nth-child(4n+1) { --f1:#e9d7a4; --f2:#b99645; }
+.layout .c-mant .vl li:nth-child(4n+2) { --f1:#1f5a96; --f2:#0c2d58; }
+.layout .c-mant .vl li:nth-child(n)::before { width:2.35rem; height:2.35rem; font-family:var(--f-titulo); font-size:.95rem; background:linear-gradient(160deg,#fffaf0,#eeddb0); color:#3f2f0a; box-shadow:0 0 0 1px #a8822f,0 0 0 4px rgba(255,250,235,.16),0 0 0 5px rgba(212,175,88,.6),0 8px 14px -8px rgba(0,0,0,.6); }
+.layout .c-mant .vl li:hover { transform:translateY(-4px); filter:brightness(1.06); }
+.layout .c-mant .vl li:hover::before { transform:scale(1.08); }
+.layout .c-mant .vl a::before { opacity:.55; scale:.75; }
+.nieve { opacity:.24; }
+:root[data-theme="dark"] .layout .card { border-color:rgba(184,145,60,.45); box-shadow:0 28px 50px -30px #000,inset 0 1px 0 rgba(247,231,176,.08); }
+:root[data-theme="dark"] .layout .card::before { box-shadow:none; }
+:root[data-theme="dark"] .layout .c-mant .vl li:nth-child(4n+1) { --f1:#c9ac66; --f2:#806124; }

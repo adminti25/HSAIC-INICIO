@@ -1,0 +1,5 @@
+.por-aparecer { opacity:0 !important; }
+.layout .recien > .regalo--cuadro svg { animation:asoma 1.1s cubic-bezier(.2,.9,.25,1.4); }
+.layout .recien > .ct { animation:destello 1.2s ease; }
+@keyframes asoma { from { translate:0 -16px; scale:.3; opacity:0; } 60% { filter:drop-shadow(0 0 14px #ffe9a8); } }
+@keyframes destello { 40% { text-shadow:0 0 14px rgba(232,190,90,.9); } }

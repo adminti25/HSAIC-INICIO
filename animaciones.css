@@ -1,0 +1,28 @@
+.onda { position:fixed; z-index:2147482000; width:110px; height:110px; margin:-55px 0 0 -55px; border-radius:50%; pointer-events:none; border:1.5px solid #f0d68a; background:radial-gradient(circle,rgba(255,235,170,.45),rgba(255,235,170,0) 68%); }
+@media (prefers-reduced-motion: no-preference) {
+  html { scroll-behavior:smooth; }
+  .top .luces i { animation:parpadeo 3s ease-in-out infinite,ola 4.8s ease-in-out infinite; animation-delay:calc(var(--r,0) * -3s),calc(var(--n,0) * .11s); transform-origin:50% -6px; }
+  .top .top__saludo .palabra { display:inline-block; animation:palabra 1.1s cubic-bezier(.16,1,.3,1) calc(.3s + var(--k) * .28s) backwards,respira 5s ease-in-out calc(1.6s + var(--k) * .5s) infinite; }
+  .layout .acc > a, .layout .c-mant .vl li { transition:transform .45s cubic-bezier(.2,.9,.25,1.3),box-shadow .35s ease,filter .35s ease; }
+  .regalo--caja svg, .regalo--carpeta svg { transform-origin:50% 40%; animation:mece 4.6s ease-in-out infinite; }
+  .layout .c-mant .vl li:nth-child(even) .regalo svg, .layout .acc > a:nth-child(even) .regalo svg { animation-delay:-2.3s; }
+  .layout .c-mant .vl li:hover > .regalo svg, .layout .acc > a:hover > .regalo svg { animation:tiron .7s ease; }
+  .layout .regalo--cuadro { animation:flotar 4.2s ease-in-out infinite; }
+  .layout .envuelto:nth-of-type(even) > .regalo--cuadro { animation-delay:-2.1s; }
+  .layout .acc > a::after, .layout .c-mant .vl li::after { transition:opacity .4s ease; }
+  .layout .tw tbody tr, .layout .card li a { transition:translate .3s cubic-bezier(.16,1,.3,1),color .25s ease,background-color .25s ease; }
+  .layout .tw tbody tr:hover, .layout .card li a:hover { translate:4px 0; }
+  .mdl.is-open:not(.abriendo) .mdl__cuerpo > * { animation:renglon .7s cubic-bezier(.16,1,.3,1) backwards; }
+  .mdl.is-open:not(.abriendo) .mdl__cuerpo > *:nth-child(2) { animation-delay:.1s; }
+  .mdl.is-open:not(.abriendo) .mdl__cuerpo > *:nth-child(3) { animation-delay:.2s; }
+  .mdl.is-open:not(.abriendo) .mdl__cuerpo > *:nth-child(n+4) { animation-delay:.3s; }
+  .mdl.is-open:not(.abriendo) .carta__sello { animation:sella .7s cubic-bezier(.3,1.5,.5,1) .45s backwards; }
+}
+@keyframes ola { 0%,70%,100% { filter:brightness(1); rotate:0deg; } 80% { filter:brightness(1.75); rotate:7deg; } 90% { rotate:-4deg; } }
+@keyframes palabra { from { opacity:0; translate:0 18px; filter:blur(6px); } }
+@keyframes respira { 50% { translate:0 -2px; filter:brightness(1.18) drop-shadow(0 0 8px rgba(247,215,130,.7)); } }
+@keyframes mece { 0%,100% { rotate:-3.5deg; } 50% { rotate:3.5deg; } }
+@keyframes tiron { 25% { rotate:-10deg; scale:1.18; } 55% { rotate:7deg; scale:1.12; } 80% { rotate:-3deg; } }
+@keyframes flotar { 0%,100% { translate:0 0; rotate:-2deg; } 50% { translate:0 -4px; rotate:2deg; } }
+@keyframes renglon { from { opacity:0; translate:0 22px; } }
+@keyframes sella { from { opacity:0; scale:2.2; rotate:30deg; } }
